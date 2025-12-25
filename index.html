@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ôn trắc nghiệm Công Nghệ Phần Mềm – Chương 1,2,3,4,6 + Đề thi 24 câu (25 phút)</title>
+  <style>
+    :root{
+      --bg:#0b1220; --text:#eaf0ff; --muted:#93a4c7;
+      --border:rgba(255,255,255,.12);
+      --ok:#36c28a; --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans","Helvetica Neue",sans-serif;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(106,166,255,.18), transparent 55%),
+        radial-gradient(900px 700px at 80% 20%, rgba(54,194,138,.12), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      padding:20px 14px 40px;
+    }
+    .wrap{max-width:980px;margin:0 auto}
+    h1{font-size:20px;margin:0 0 6px 0;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:13px;line-height:1.5}
+    .panel{
+      margin-top:12px;border:1px solid var(--border);border-radius:14px;
+      background:rgba(255,255,255,.04);padding:12px
+    }
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .left,.right{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    label{display:flex;gap:8px;align-items:center;color:var(--muted);font-weight:800;font-size:13px}
+    select{
+      background:rgba(255,255,255,.06);color:var(--text);
+      border:1px solid var(--border);padding:8px 10px;border-radius:10px;
+      font-weight:900;font-size:13px;outline:none
+    }
+    button{
+      border:1px solid var(--border);
+      background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+      color:var(--text);padding:9px 12px;border-radius:10px;
+      cursor:pointer;font-weight:900;font-size:13px
+    }
+    button.primary{
+      background:linear-gradient(180deg,rgba(106,166,255,.55),rgba(52,90,180,.35));
+      border-color:rgba(106,166,255,.45);
+    }
+    button.danger{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.35)}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:10px}
+    .stat{border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04);padding:10px}
+    .k{color:var(--muted);font-size:12px}
+    .v{font-size:16px;font-weight:900;margin-top:4px}
+    .note{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.5}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.04);color:var(--muted);font-size:12px;font-weight:800}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace}
+
+    .card{margin-top:14px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.04);overflow:hidden}
+    .head{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .qtitle{font-weight:900}
+    .qmeta{color:var(--muted);font-size:12px}
+    .body{padding:14px}
+    .stem{font-size:15px;font-weight:900;margin-bottom:12px;line-height:1.5;white-space:pre-wrap}
+    .opt{display:block;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.12);padding:10px 10px;margin-bottom:10px;cursor:pointer}
+    .opt:hover{background:rgba(255,255,255,.06)}
+    .opt.good{border-color:rgba(54,194,138,.55);background:rgba(54,194,138,.10)}
+    .opt.bad{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.10)}
+    .nav{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid var(--border);background:rgba(0,0,0,.10)}
+    details{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:10px;background:rgba(0,0,0,.10)}
+    summary{cursor:pointer;font-weight:900}
+    .tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:900}
+    .tag.good{color:var(--ok);border-color:rgba(54,194,138,.45)}
+    .tag.bad{color:var(--bad);border-color:rgba(255,107,107,.45)}
+    @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ôn trắc nghiệm CNPM – Chương 1,2,3,4,6 + Đề thi 24 câu</h1>
+    <div class="sub">Có 2 chế độ: ôn theo từng chương hoặc làm đề thi 24 câu (25 phút, thang 6 điểm). Hỗ trợ trộn câu, trộn đáp án, chấm ngay, nộp bài + xem lại.</div>
+
+    <div class="panel">
+      <div class="row">
+        <div class="left">
+          <label>Chế độ:
+            <select id="selMode">
+              <option value="practice">Ôn tập theo chương</option>
+              <option value="exam">Đề thi 24 câu (6 điểm / 25 phút)</option>
+            </select>
+          </label>
+
+          <label id="lblChapter">Chọn chương:
+            <select id="selChapter"></select>
+          </label>
+
+          <button id="btnStart" class="primary">Bắt đầu / Làm lại</button>
+          <button id="btnShuffleQ">Trộn câu</button>
+          <button id="btnLoad">Khôi phục</button>
+          <button id="btnSubmit" class="danger">Nộp bài</button>
+        </div>
+
+        <div class="right">
+          <label><input id="chkShuffleAns" type="checkbox" checked> Trộn đáp án</label>
+          <label><input id="chkInstant" type="checkbox"> Chấm ngay</label>
+          <label>Đi tới:
+            <select id="jump"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="examInfo" class="note" style="display:none">
+        <span class="pill">Đề thi: <b>24</b> câu</span>
+        <span class="pill">Thời gian: <b>25</b> phút</span>
+        <span class="pill">Thang điểm: <b>6</b> (0.25 điểm/câu)</span>
+        <div style="margin-top:8px">Nguồn câu hỏi: tổng hợp từ các chương 1, 2, 3, 4, 6.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Bộ câu hỏi</div><div class="v" id="statBank">—</div></div>
+        <div class="stat"><div class="k">Tiến độ</div><div class="v" id="statProgress">0/0</div></div>
+        <div class="stat"><div class="k">Đã trả lời</div><div class="v" id="statAnswered">0</div></div>
+        <div class="stat"><div class="k">Điểm</div><div class="v" id="statScore">—</div></div>
+        <div class="stat"><div class="k">Thời gian</div><div class="v" id="statTime">—</div></div>
+        <div class="stat"><div class="k">Trạng thái</div><div class="v" id="statStatus">Chưa bắt đầu</div></div>
+      </div>
+
+      <div class="note" id="helpText">
+        Gợi ý: “Trộn câu” sẽ bắt đầu lại bộ câu hỏi hiện tại với thứ tự câu hỏi ngẫu nhiên.
+        “Trộn đáp án” sẽ xáo thứ tự A/B/C/D cho từng câu và vẫn chấm đúng.
+        “Khôi phục” tải lại lần làm gần nhất của chế độ hiện tại (nếu có).
+      </div>
+    </div>
+
+    <div class="card" id="quizCard" style="display:none">
+      <div class="head">
+        <div class="qtitle" id="qTitle">Câu</div>
+        <div class="qmeta" id="qMeta"></div>
+      </div>
+      <div class="body">
+        <div class="stem" id="qStem"></div>
+        <div id="qOpts"></div>
+      </div>
+      <div class="nav">
+        <button id="btnPrev">← Trước</button>
+        <button id="btnNext">Tiếp →</button>
+      </div>
+    </div>
+
+    <div class="panel" id="review" style="display:none"></div>
+  </div>
+
+  <script id="data" type="application/json">[{"key": "1", "title": "Chương 1 – Tổng quan về phát triển phần mềm", "questions": [{"id": 23, "stem": "Đâu là phát biểu đúng về quy trình phát triển phần mềm", "options": ["Gồm một tập các bước phải bao hàm đủ phương pháp, nguyên lý và lý luận mà  không cần thực hành. Các bước này người ta gọi là khuôn cảnh phát triển phần  mềm hay khuôn cảnh kỹ nghệ phần mềm hay các cách tiếp cận để phát triển phần  mềm.", "Vòng đời phần mềm hay là quy trình phần mềm được phân chia thành các pha  chính: phân tích, thiết kế, lập trình, kiểm thử, bảo trì.", "Trong các pha của vòng đời phát triển phần mềm, pha lập trình có vai trò quyết  định nhất đến chất lượng phần mềm.", "Không cần có cơ chế kiểm tra chất lượng, xét duyệt giữa các pha nhằm đảm bảo  không gây lỗi cho pha sau mà cần đợi đến khi nào pha lập trình hoàn thành chúng  ta mới bắt đầu kiểm thử phần mềm"], "answer": 1}, {"id": 24, "stem": "Đâu là phát biểu đúng về đặc điểm các pha trong vòng đời phần mềm", "options": ["Pha thiết kế, chế tạo thì theo trên xuống, pha kiểm thử thì dưới lên (bottom-up)  Trước khi chuyển sang pha kế tiếp phải đảm bảo pha hiện nay đã được kiểm thử  không còn lỗi.", "Thao tác bảo trì phần mềm là việc xử lý quay vòng trở lại các pha trong vòng đời  phần mềm nhằm biến đổi, sửa chữa, nâng cấp phần mềm.", "Cần có cơ chế kiểm tra chất lượng, xét duyệt giữa các pha nhằm đảm bảo không  gây lỗi cho pha sau.", "Cả ba đáp án trên đều đúng"], "answer": 3}, {"id": 25, "stem": "Đâu là phát biểu đúng về đặc điểm các pha trong vòng đời phần mềm", "options": ["Vòng đời phần mềm hay là quy trình phần mềm được phân chia thành các pha  chính: phân tích, thiết kế, lập trình, kiểm thử, bảo trì. Tuy nhiên thứ tự thực hiện  của các pha này có thể đảo lộn nhau để thích ứng một cách linh hoạt.", "Pha xác định yêu cầu và thiết kế có vai trò quyết định đến chất lượng phần mềm,  chiếm phần lớn công sức so với lập trình, kiểm thử và chuyển giao phần mềm.", "Pha lập trình mới là pha trực tiếp tạo ra sản phẩm quyết định đến chất lượng phần  mềm, do vậy phần lớn ngân sách của dự án phải đầu tư vào nó.", "Việc khảo sát dự án phải thực hiện sau pha phân tích yêu cầu nhằm lập ra kế  hoạch một cách chắc chắn, không bị thay đổi."], "answer": 1}, {"id": 26, "stem": "Bước đầu tiên có mặt trong hầu hết các mô hình phát triển phần mềm là", "options": ["Xây dựng mô hình quan hệ giữa các đối tượng", "Định nghĩa sự phối hợp giữa các đối tượng", "Định ra yêu cầu phần mềm", "Lựa chọn ngôn ngữ biểu diễn"], "answer": 2}, {"id": 27, "stem": "Mục tiêu của kỹ nghệ phần mềm là để phát triển", "options": ["Phần mềm tin cậy", "Phần mềm rẻ", "Phần mềm rẻ và tin cậy", "Tất cả đều sai"], "answer": 2}, {"id": 28, "stem": "Đặc trưng nào sau đây của phần mềm là sai", "options": ["Lỗi phần mềm theo đường cong bồn tắm, cần chú ý hiệu ứng làn sóng trong lỗi  phần cứng", "Phần mềm không bị hao mòn như phần cứng, nhưng nó dễ bị tụt lùi, lạc hậu.", "Phần mềm luôn chứa lỗi tiềm tàng. Mô hình càng lớn lỗi tiềm tàng càng nhiều", "Lỗi phần mềm dễ được phát hiện do người ngoài chứ không phải đội phát triển."], "answer": 0}, {"id": 29, "stem": "Đâu không phải là tiêu chí cho một phần mềm tốt", "options": ["Theo thời gian tính dễ hiểu ngày càng trở nên quan trọng.", "Là sản phẩm mà không cần chi phí cho bảo trì, chỉ cần chi phí cho việc phát triển  và phần cứng.", "Phản ánh đúng yêu cầu người dùng", "Chứa ít lỗi tiềm tàng. Giá thành của sản phẩm sau khi hoàn thiện nếu có lỗi tiềm  tàng cũng không được vượt quá giá ước lượng ban đầu."], "answer": 1}, {"id": 30, "stem": "Loại phần mềm nào không cần bảo trì sau khi bàn giao:", "options": ["Phần mềm trí tuệ nhân tạo AI", "Phần mềm thời gian thực", "Phần mềm nhúng", "Các hệ điều hành"], "answer": 2}, {"id": 31, "stem": "Khó khăn trong phát triển phần mềm là:", "options": ["Với những phần mềm lớn tài liệu đặc tả không thay đổi kịp thời với nhu cầu thay  đổi của người dùng nên nhanh chóng bị lạc hậu", "Các chuẩn đánh giá phần mềm tốt không thể đo được bằng định lượng.", "Mất quá nhiều thời gian và chi phí để xây dựng", "Tất cả đáp án trên đều đúng.  Các mô hình phát triển phần mềm"], "answer": 3}, {"id": 32, "stem": "Khi yêu cầu của dự án là rõ ràng, đầy đủ và sớm cần có một nguyên mẫu phần mềm để \nquảng bá giới thiệu sản phẩm, chúng ta nên áp dụng mô hình quy trình phát triển phần \nmềm nào?", "options": ["Mô hình thác nước", "Mô hình xoắn ốc win-win", "Mô hình gia tăng", "Mô hình xoắn ốc"], "answer": 2}, {"id": 33, "stem": "Mô hình nào phát triển dựa trên định hướng rủi ro?", "options": ["Mô hình xoắn ốc", "Mô hình vòng đời cổ điển", "Mô hình chế thử", "Mô hình Agile"], "answer": 0}, {"id": 34, "stem": "Khi đã xác định được mục tiêu tổng quát của phần mềm, nhưng chưa xác định được cái \nvào (input), cách xử lý và yêu cầu đối với cái ra (output). Trong trường hợp này cách tiếp \ncận nào là tốt nhất?", "options": ["Mô hình tuần tự tuyến tính (Linear Sequential Model)", "Mô hình bản mẫu (Prototyping Model)", "Mô hình gia tăng (Incremental Model)", "Mô hình xoắn ốc (Spiral Model)"], "answer": 1}, {"id": 35, "stem": "Khi đã xác định được chính xác và đầy đủ các yêu cầu về phần mềm, ta nên sử dụng mô \nhình nào dưới đây để xây dựng phần mềm rẻ và tin cậy?", "options": ["Mô hình thác nước (Water Fall Model)", "Mô hình bản mẫu (Prototyping Model)", "Mô hình xoắn ốc", "Mô hình xoắn ốc Win-Win"], "answer": 0}, {"id": 36, "stem": "Mô hình xoắn ốc (Spiral Model) là cách tiếp cận phù hợp để xây dựng phần mềm nào ?", "options": ["Phần mềm quy mô lớn", "Phần mềm module hóa được", "Phần mềm thời gian thực", "Phần mềm trí tuệ nhân tạo"], "answer": 0}, {"id": 37, "stem": "Mô hình Xoắn ốc phù hợp khi ?", "options": ["Rủi ro kỹ thuật cao", "Kiểm thử là không cần thiết", "Yêu cầu khách hàng đã được xác định đầy đủ", "Không đáp án nào đúng"], "answer": 0}, {"id": 38, "stem": "Đâu là đặc điểm của mô hình xoắn ốc", "options": ["Về bản chất, nó mô tả sự phát triển của phần mềm qua các giai đoạn tiến hóa, mỗi  giai đoạn được coi như một mô hình thác đổ, bổ sung vào giai đoạn thực hiện PM  mẫu (prototype) ngay sau khi xác định YC nhằm mục tiêu phát hiện nhanh các sai  sót về yêu cầu.", "Mô hình xoắn ốc đơn giản chỉ là một chuỗi sự phát triển của mô hình thác nước.", "Tất cả các hoạt động dự án theo một trình tự xoắn ốc đơn.", "Mọi hoạt động trong sơ đồ phải được thực hiện, và theo thứ tự hiển thị"], "answer": 0}, {"id": 39, "stem": "Mô hình thác nước (Water Fall Model) phù hợp với loại dự án nào ?", "options": ["Dự án nhỏ", "Dự án phức tạp.", "Dự án dễ thay đổi kích thước", "Dự án phần mềm không phân chia thành module được."], "answer": 0}, {"id": 40, "stem": "Mô hình nào là mô hình cần tạo như một hệ sơ khai để thu thập yêu cầu người dùng \nthông qua các thiết kế nhanh", "options": ["Mô hình bản mẫu", "Mô hình phát triển ứng dụng nhanh (RAD – Rapid Application Development  Model)", "Mô hình xoắn ốc", "Mô hình gia tăng (Incremental Model)"], "answer": 0}, {"id": 41, "stem": "Mô hình nào được đề xuất dựa trên ý tưởng thay vì phải xây dựng và chuyển giao hệ \nthống một lần thì sẽ chia thành nhiều giai đoạn tăng dần. mỗi giai đoạn là một phần kết \nquả chức năng được yêu cầu.", "options": ["Mô hình xoắn ốc", "Mô hình xoắn ốc Win-Win", "Mô hình gia tăng (Incremental Model)", "Mô hình bản mẫu"], "answer": 2}, {"id": 42, "stem": "Cách tiếp cận nào thỏa mãn lời phát biểu sau: “cách tiếp cận đó tốt hơn cách tiếp cận \nngẫu nhiên và chủ quan của người lập trình, áp dụng được tất cả các bước tổng quát (đã \nđược đề ra cho mọi mô hình phát triển phần mềm) một cách tuần tự”?", "options": ["Mô hình thác nước (Water Fall Model)", "Mô hình bản mẫu (Prototyping Model)", "Mô hình gia tăng (Incremental Model)", "Mô hình xoắn ốc (Spiral Model)"], "answer": 0}, {"id": 43, "stem": "Mô hình gia tăng (Incremental Model) áp dụng tư tưởng của mô hình nào ?", "options": ["Mô hình thác nước (Water Fall Model)", "Mô hình bản mẫu (Prototyping Model)", "Mô hình thác nước và Mô hình bản mẫu", "Không đáp án nào đúng"], "answer": 2}, {"id": 44, "stem": "Mô hình xoắn ốc (Spiral Model) áp dụng tư tưởng của mô hình nào ?", "options": ["Mô hình thác nước (Water Fall Model)", "Mô hình bản mẫu (Prototyping Model)", "Mô hình thác nước và Mô hình bản mẫu", "Không đáp án nào đúng"], "answer": 2}, {"id": 45, "stem": "Trong việc Phân tích rủi ro của Mô hình xoắn ốc (Spiral Model), các loại rủi ro nào sẽ \nđược phân tích ?", "options": ["Rủi ro kỹ thuật", "Rủi ro quản lý", "Không loại nào", "Cả rủi ro kỹ thuật, và rủi ro quản lý"], "answer": 3}, {"id": 46, "stem": "Mô hình nào phù hợp với các dự án phần mềm dưới 3 tháng phát triển ?", "options": ["Mô hình thác nước (Water Fall Model)", "Mô hình xoắn ốc (Spiral Model)", "Mô hình gia tăng (Incremental Model)", "Mô hình phát triển ứng dụng nhanh (RAD – Rapid Application Development  Model)"], "answer": 3}, {"id": 47, "stem": "Đâu là sự khác biệt giữa mô hình RAD và mô hình RAD kết hợp với 4GT?", "options": ["Mô hình RAD kết hợp với 4GT trong pha cài đặt tự động sinh mã code chương  trình gốc theo nhu cầu của người phát triển.", "Mô hình RAD kết hợp với 4GT là mô hình RAD nhưng rút gọn chỉ có pha phân  tích và kiểm thử, còn lại sẽ sử dụng công cụ 4GT để thực hiện một cách tự động.", "Mô hình RAD kết hợp với 4GT trong pha thiết kế sẽ sử dụng công cụ 4GT để tự  sinh ra các bản thiết kế.", "Các đáp án trên đều đúng."], "answer": 0}, {"id": 48, "stem": "Mô hình xoắn ốc bao gồm các tính năng tốt nhất của cả Mô hình thác nước và Mô hình \nbản mẫu trong khi còn bổ sung thêm yếu tố nào trong các mô hình này?", "options": ["Phân tích yêu cầu phần mềm", "Lấy ý kiến đánh giá khách hàng", "Lập kế hoạch phát triển phần mềm", "Phân tích rủi ro của dự án"], "answer": 3}, {"id": 49, "stem": "Mô hình nào là mô hình đưa ra bởi Barry Boehm nhằm thỏa hiệp giữa người phát triển và \nkhách hàng, tại thời điểm xác định yêu cầu, đội phát triển và khách hàng cùng thảo luận \nvà đàm phán nhằm mang lại hiệu quả cao nhất cho hai bên.", "options": ["Mô hình xoắn ốc", "Mô hình xoắn ốc Win-Win", "Mô hình chế thử/ bản mẫu", "Mô hình gia tăng (Incremental Model)"], "answer": 1}, {"id": 50, "stem": "Việc xác định rủi ro trong mô hình xoắn ốc:", "options": ["Dựa theo mẫu spiral model template của Barry Boehm", "Đặt độ ưu tiên cho các rủi ro thông qua việc xem xét các điều kiện quan trọng  nhất của các yếu tố liên quan. Từ đó bắt đầu với cái có độ ưu tiên cao nhất", "Nếu có yếu tố rủi ro nào không giải quyết được thì kết thúc dự án ngay lập tức", "Tất cả đáp án trên đều đúng"], "answer": 3}, {"id": 51, "stem": "Đặc điểm nào là của mô hình xoắn ốc", "options": ["Mô hình xoắn ốc đơn giản chỉ là một chuỗi sự phát triển của mô hình thác nước", "Đây là mô hình tiến hóa, làm mịn chi tiết hơn các yêu cầu", "Mô hình này là mô hình bổ sung thêm các yêu cầu mới sau mỗi bước lặp", "Tất cả các hoạt động dự án theo một trình tự xoắn ốc đơn. Mọi hoạt động trong sơ  đồ phải được thực hiện, và theo thứ tự hiển thị."], "answer": 1}, {"id": 52, "stem": "Đặc điểm nào Không phải là của mô hình gia tăng", "options": ["Đưa ra các phiên bản tăng dần, bổ sung thêm các thành phần mới.", "Đây là sự tiến hóa: Cũng các yêu cầu chức năng ấy nhưng được làm mịn hơn chi  tiết hơn.", "Đây không phải là một chuỗi trình tự sự phát triển lần lượt của mô hình thác nước", "Không hợp với những dự án có yêu cầu thay đổi thường xuyên."], "answer": 1}, {"id": 53, "stem": "Mô hình xoắn ốc Win-Win là:", "options": ["Là mô hình xoắn ốc có bổ sung thêm đàm phán, thảo luận cùng khách hàng ngay  tại ngay thời điểm xác định đặc tả yêu cầu.", "Là mô hình thỏa hiệp giữa người phát triển và khách hàng, cả hai cùng thắng.", "Việc đàm phán nhấn mạnh vào các điểm neo: life cycle Objectives(LCO); life  cycle Architecture(LCA); initial operational capability (IOC).", "Tất cả đáp án trên đều đúng."], "answer": 3}]}, {"key": "2", "title": "Chương 2 – Quy trình phát triển phần mềm nhanh (Agile)", "questions": [{"id": 1, "stem": "Mô hình nào là mô hình có cách tiếp cận dựa trên nguyên tắc phát triển phân đoạn lặp (iterative) và tăng trưởng (incremental) do đó nhu cầu giải pháp tiến hóa thông qua sự hợp tác giữa các nhóm tự tổ chức và liên chức năng.", "options": ["Mô hình gia tăng (Incremental Model)", "Mô hình xoắn ốc", "Mô hình bản mẫu", "Mô hình agile"], "answer": 3}, {"id": 2, "stem": "Đâu là tuyên ngôn của mô hình phát triển phần mềm linh hoạt Agile", "options": ["Phần mềm chạy tốt hơn là tài liệu đầy đủ", "Tài liệu đầy đủ và đàm phán hợp đồng hơn là cộng tác với khách hàng", "Bám sát kế hoạch để hoàn thành đúng thời hạn hơn là phản hồi với các thay đổi", "Quy trình nghiêm ngặt, công cụ hỗ trợ tối ưu hiệu quả hơn là nhân tố con người và sự tương tác"], "answer": 0}, {"id": 3, "stem": "Đâu không phải là phương pháp để thực hành Agile", "options": ["Quy trình Scrum", "XP (Extreme Programming)", "Kanban", "CMMI (Capability Maturity Model Integration)"], "answer": 3}, {"id": 4, "stem": "Đâu là phát biểu đúng về quy trình Scrum", "options": ["Thời gian thực hiện của một scrum thường không quá một tháng gọi là một chu kỳ sprint, tuy nhiên nếu công việc không hoàn thành thì phải linh động gia hạn thêm.", "Tại đầu mỗi sprint một nhóm đa chức năng lựa chọn các yêu cầu của khách hàng hay là các item từ một danh sách ưu tiên. Đội phát triển dự án phải tự tổ chức phân chia bầu ra technical leader và project manager.", "Scrum nhấn mạnh vào việc cuối mỗi sprint sản phẩm đã hoàn thành có nghĩa là code đã được tích hợp, được test đầy đủ và có khả năng chuyển giao cho khách hàng.", "Cả ba đáp án trên đều đúng"], "answer": 2}, {"id": 5, "stem": "Trong quy trình Scrum ai là người được quyền chủ động tổ chức công việc, ước lượng khối lượng công việc và cam kết hoàn thành công việc trong mỗi sprint", "options": ["Chủ sản phẩm (Product Owner)", "Nhóm phát triển", "Scrum Master", "Project manager"], "answer": 1}, {"id": 6, "stem": "Trong quy trình Scrum, họp kế hoạch Sprint diễn ra khi nào?", "options": ["Vào đầu mỗi Sprint bao gồm Chủ sản phẩm, Scrum Master và Nhóm phát triển.", "Vào cuối mỗi Sprint bao gồm Chủ sản phẩm, Scrum Master và khách hàng", "Vào giữa mỗi Sprint bao gồm Chủ sản phẩm, Nhóm phát triển và khách hàng để khách hàng xem xét sản phẩm và có yêu cầu thay đổi gì hay không.", "Không đáp án nào đúng"], "answer": 0}, {"id": 7, "stem": "Đâu là đồ nghề trong quy trình Scrum", "options": ["Product Backlog", "Biểu đồ Burndown", "Bảng công việc", "Cả ba đáp án trên cùng đúng"], "answer": 3}, {"id": 8, "stem": "Mô hình nào là mô hình thường sử dụng cách lập kế hoạch thích ứng (adaptive planning), việc phát triển theo hướng tiến hóa và chuyển giao tăng dần; sử dụng các khung thời gian ngắn và linh hoạt để dễ dàng phản hồi lại với các thay đổi trong quá trình phát triển", "options": ["Mô hình gia tăng", "Mô hình xoắn ốc", "Mô hình bản mẫu", "Mô hình agile"], "answer": 3}, {"id": 9, "stem": "Đâu là đặc điểm chung của mô hình RAD và mô hình linh hoạt agile", "options": ["Sản phẩm được xây dựng sẽ được chia thành chuyển giao nhiều lần.", "Có thể sớm tạo ra nguyên mẫu của sản phẩm. Giảm chi phí cho lần đầu chuyển giao sản phẩm.", "Dễ dàng quản lý các rủi ro có thể phát sinh", "Các đáp án trên đều đúng"], "answer": 3}, {"id": 10, "stem": "Đâu là đặc điểm chung của mô hình RAD và mô hình linh hoạt agile", "options": ["Sản phẩm được xây dựng sẽ được chia thành chuyển giao nhiều lần", "Độ linh hoạt cao hơn và khi thay đổi yêu cầu dự án thì chi phí sẽ ít hơn nhiều, vì những thay đổi thuộc về module nào thì module đó sẽ thay đổi mà các module khác không hề bị ảnh hưởng.", "Có tính lặp như mô hình bản mẫu", "Các đáp án trên đều đúng"], "answer": 3}, {"id": 11, "stem": "Đâu là phương pháp ứng dụng phổ biến nhất trong mô hình Agile", "options": ["XP (Extreme Programming)", "Scrum", "Kanban", "Lean"], "answer": 1}, {"id": 12, "stem": "Đâu là phát biểu đúng về quy trình Scrum", "options": ["Tại cuối sprint nhóm sẽ xem xét lại sprint một cách nội bộ trong nhóm để lên kế hoạch có thể kết hợp chặt chẽ trong sprint tiếp theo.", "Tại đầu mỗi sprint một nhóm đa chức năng lựa chọn các yêu cầu của khách hàng hay là các item từ một danh sách ưu tiên. Nếu không có khả năng hoàn thành đúng hạn thì nhóm sẽ nhanh chóng linh hoạt chuyển đổi giữa một số chức năng (item) để phù hợp với khả năng của nhóm", "Sprint kết thúc vào một ngày cụ thể đã xác định trước cho dù công việc có hoàn thành hay không và chúng không bao giờ được mở rộng thêm.", "Cả ba đáp án trên đều đúng"], "answer": 2}, {"id": 13, "stem": "Với quy trình Scrum, trong mỗi sprint ai là người có tiếng nói lớn nhất và các bộ phận khác có nhiệm vụ tạo môi trường làm việc tốt nhất.", "options": ["Chủ sản phẩm (Product Owner)", "Nhóm phát triển", "Scrum Master", "Chủ dự án (Project manager)"], "answer": 1}, {"id": 14, "stem": "Trong quy trình Scrum, việc họp kế hoạch Sprint có tính chất:", "options": ["Chủ sản phẩm sẽ trình bày mục tiêu của Sprint (Sprint goal) và những đầu mục công việc có độ ưu tiên cao trong danh sách các đầu mục công việc (được gọi là Product Backlog) sau đó đội phát triển sẽ thảo luận.", "Những đầu mục công việc mà nhóm thống nhất sẽ làm trong Sprint sẽ được chuyển qua một danh sách công việc khác gọi là Sprint Backlog.", "Cơ bản, sau buổi họp kế hoạch Sprint, ta sẽ biết được Mục tiêu của Sprint và những việc đầu mục cần làm trong Sprint.", "Cả ba đáp án trên đều đúng"], "answer": 3}]}, {"key": "3", "title": "Chương 3 – Phân tích yêu cầu và đặc tả phần mềm", "questions": [{"id": 1, "stem": "Bản đặc tả yêu cầu có thể ở dạng nào?", "options": ["Văn bản", "Mô hình đồ họa", "Tập hợp các kịch bản sử dụng", "Kết hợp bất kỳ của các đáp án"], "answer": 3}, {"id": 2, "stem": "Trong các tài liệu yêu cầu phần mềm, đâu có thể coi là hợp đồng ký kết giữa người mua và kẻ bán phần mềm", "options": ["Tài liệu xác định yêu cầu", "Tài liệu đặc tả yêu cầu .", "Tài liệu đặc tả phần mềm", "Tổng hợp tất cả tài liệu trên"], "answer": 1}, {"id": 3, "stem": "Trong các tài liệu yêu cầu phần mềm, đâu có thể coi là tài liệu làm cơ sở cho thiết kế và triển khai", "options": ["Tài liệu xác định yêu cầu", "Tài liệu đặc tả yêu cầu", "Tài liệu đặc tả phần mềm", "Tổng hợp tất cả tài liệu trên ."], "answer": 1}, {"id": 4, "stem": "Hãy chỉ ra phát biểu đúng về thẩm định yêu cầu", "options": ["Thẩm định yêu cầu là việc nối tiếp việc phân tích yêu cầu vì nó tìm kiếm các vấn đề xảy ra với các yêu cầu.", "Thẩm định yêu cầu là rất quan trọng vì nếu có lỗi trong bản đặc tả yêu cầu làm thay đổi hệ thống thường chi phí sửa lỗi cao hơn rất nhiều so với chi phí sửa lỗi thiết kế hay lỗi mã hóa.", "Việc thẩm định yêu cầu là việc kiểm tra rằng các yêu cầu được xác định ra ở các bước trước có thực sự định nghĩa được hệ thống mà khách hàng cần.", "Cả ba đáp án trên đều đúng."], "answer": 3}, {"id": 5, "stem": "Đâu không phải là yêu cầu đối với cấu trúc một tư liệu đặc tả phần mềm?", "options": ["Phần tham khảo", "Phần mô hình hệ thống", "Phần tiến triển của hệ thống", "Phần các yêu cầu chức năng"], "answer": 0}, {"id": 6, "stem": "Ai là người tham gia đóng vai trò quan trọng trong xác định, phân tích và đặc tả yêu cầu?", "options": ["Chỉ Khách hàng", "Chỉ người phân tích", "Cả Khách hàng và người phát triển hệ thống", "Cả ba đáp án trên đều sai"], "answer": 2}, {"id": 7, "stem": "Trong quy trình kỹ nghệ yêu cầu, việc nghiên cứu tính khả thi là:", "options": ["Kiểm tra xem hệ thống có đóng góp cho các mục tiêu của tổ chức hay không?", "Kiểm tra xem hệ thống có thể được phát triển bằng công nghệ hiện hành và trong phạm vi ngân sách hay không?", "Hệ thống có thể được tích hợp với các hệ thống khác đang được sử dụng hay không?", "Cả ba đáp án trên đều đúng"], "answer": 3}, {"id": 8, "stem": "Đâu là đáp án đúng về phân tích và đặc tả yêu cầu?", "options": ["Tìm hiểu và xác định yêu cầu là quá trình xác định các chức năng và các ràng buộc của hệ thống(phi chức năng)", "Hoạt động phân tích và định rõ yêu cầu hướng tới đặc tả yêu cầu phần mềm.", "Đây là pha trung gian giữa thiết kế và cài đặt.", "Đáp án a và b đúng."], "answer": 3}, {"id": 9, "stem": "Mục đích xác định và đặc tả các yêu cầu phần mềm:", "options": ["Làm cơ sở cho việc mời thầu (cần có giải thích)", "Làm cơ sở ký kết hợp đồng thầu (cần đủ chi tiết)", "Làm tư liệu đầu vào cho thiết kế và triển khai (cần đầy đủ chính xác không mâu thuẫn)", "Cả ba đáp án trên"], "answer": 3}, {"id": 10, "stem": "Đâu là phát biểu đúng về các tài liệu yêu cầu", "options": ["Tài liệu xác định yêu cầu chỉ đặc tả các tính chất bên ngoài của hệ thống mà không liên quan đến các đặc tính thiết kế.", "Tài liệu đặc tả yêu cầu phần mềm là tài liệu cấu trúc mô tả hệ...iết hơn còn được gọi là đặc tả chức năng.  ????????????????????", "Tài liệu đặc tả yêu cầu phần mềm là mô tả trừu tượng hơn của phần mềm làm cơ sở cho thiết kế và triển khai.", "Cả ba đáp án trên đều đúng"], "answer": 3}, {"id": 11, "stem": "Chỉ ra phát biểu đúng về nhiệm vụ phân tích yêu cầu phần mềm", "options": ["Nhiệm vụ phân tích yêu cầu là quá trình khám phá ra yêu cầu, làm mịn yêu cầu, mô hình hóa yêu cầu và đặc tả yêu cầu. Trong đó việc làm mịn được thực hiện dần trong việc lập kế hoạch dự án phần mềm.", "Khâu phân tích và đặc tả ra yêu cầu phần mềm là nhiệm vụ của người cài đặt phần mềm.", "Để phân tích yêu cầu ra được phần mềm tốt, người phân tích cần hiểu rõ hoàn toàn các chức năng, giao diện và luồng thông tin giữa các chức năng đó bằng việc xác định chi tiết giao diện cho bước thiết kế.", "Người phân tích yêu cầu phải là người nắm rõ, quản lý quy trình hoạt động thực tế của bài toán phần mềm đặt ra mà không nhất thiết cần phải có kiên thức về tin học."], "answer": 0}, {"id": 12, "stem": "Hãy chỉ ra phát biểu sai về nhiệm vụ phân tích yêu cầu phần mềm", "options": ["Người phân tích yêu cầu phải hiểu rõ về các chức năng của hệ thống, các giao diện (interface) và miền thông tin giữa các chức năng đó.", "Người phân tích yêu cầu cần có kiến thức về các quy trình phát triển phần mềm (Các quy trình ưu thế đang được phát triển hiện nay, hay là quy trình mà khách hàng yêu cầu cần tuân thủ theo v..v)", "Trong quá trình phân tích yêu cầu cần tách bạch giữa người phát triển và khách hàng để không làm rối loạn ảnh hưởng tới các nhà phân tích yêu cầu.", "Nhiệm vụ phân tích yêu cầu là quá trình khám phá ra yêu cầu, làm mịn yêu cầu, mô hình hóa yêu cầu và đặc tả yêu cầu. Trong đó việc làm mịn được thực hiện dần trong việc lập kế hoạch dự án phần mềm."], "answer": 2}, {"id": 13, "stem": "Chỉ ra phát biểu sai về nguyên lý phân tích yêu cầu", "options": ["Khi mô hình hóa dữ liệu phải hiểu và mô tả được miền thông tin.", "Khi mô hình hóa chức năng là phải xác định được các chức năng, luồng thông tin (dữ liệu) vận chuyển trong hệ thống, xác định các tác nhân tạo dữ liệu (nguồn) và các tác nhân tiếp nhận dữ liệu (đích).", "Khi mô hình hóa hành vi phải bắt đầu từ các chức năng nghiệp vụ của hệ thống, cần tránh quan tâm đến các sự kiện (events) làm thay đổi trạng thái của hệ thống.", "Cần tập trung vào bản chất của yêu cầu, không cần quan tâm đến cách thức cài đặt."], "answer": 2}, {"id": 14, "stem": "Hãy chỉ ra phát biểu đúng về nghiên cứu tính khả thi trong phân tích yêu cầu phần mềm", "options": ["Khi nghiên cứu tính khả thi ta biết được khả năng dự án có thể hoàn thành các chức năng yêu cầu của hệ thống với hạn thời gian và ngân sách trong hợp đồng hay không.", "Khi nghiên cứu tính khả thi ta cần xác định ra được một hệ thống hoàn toàn mới hoàn toàn tách lập với các hệ thống đang có của tổ chức để phát triển đúng với mục tiêu yêu cầu phần mềm của khách hàng.", "Khi nghiên cứu tính khả thi của hệ thống yêu cầu phần mềm cần tách biệt với các hệ thống liên quan khác của khách hàng nhằm đỡ rối loạn cho các nhà phát triển", "Cả ba phương án trên đều đúng"], "answer": 0}, {"id": 15, "stem": "Hãy chỉ ra phát biểu đúng về việc thu thập yêu cầu", "options": ["Thu thập yêu cầu là công việc của cả nhà phát triển hệ thống và khách hàng.", "Khi thu thập yêu cầu ta phải hiểu rõ về nghiệp vụ phần mềm, phạm vi của phần mềm và các thay đổi của hệ thống.", "Khi thu thập yêu cầu phần mềm cần phát hiện ra được các yêu cầu phần mềm dựa trên nhiều phương pháp, thu hút được sự tham gia của nhiều chuyên gia, khách hàng để có thể có được các quan điểm xem xét phần mềm từ nhiều khía cạnh.", "Cả ba đáp án trên đều đúng."], "answer": 3}, {"id": 16, "stem": "Hãy chỉ ra phát biểu đúng về việc thu thập yêu cầu", "options": ["Khi làm việc với khách hàng để thu thập yêu cầu ta cần tổ chức các cuộc phỏng vấn đóng hoặc phỏng vấn mở.", "Khi thu thập yêu cầu cần tìm kiếm các nhân sự như là các chuyên gia về các loại hệ thống cần xây dựng cho khách hàng, tìm kiếm những người cần sử dụng đến phần mềm này để phát hiện ra yêu cầu trong quy trình kỹ nghệ yêu cầu.", "Khi thu thập yêu cầu cần nắm rõ trình tự nghiệp vụ của hệ thống.", "Cả ba đáp án trên đều đúng."], "answer": 3}, {"id": 17, "stem": "Hãy chỉ ra phát biểu đúng", "options": ["Chúng ta có thể lặp lại nhiều lần quá trình phân tích và thu thập yêu cầu .", "Khi phân tích và thu thập yêu cầu, chúng ta cần thương lượng và đàm phán với khách hàng để có được tính khả thi tốt nhất cho phần mềm.", "Cần phân tích các rủi ro có thể xảy ra với các yêu cầu phần mềm để giải quyết tất cả các bất đồng về yêu cầu phần mềm dựa trên cơ sở thương lượng với khách .", "Cả ba đáp án trên đều đúng"], "answer": 3}, {"id": 18, "stem": "Hãy chỉ ra phát biểu đúng về quản trị yêu cầu", "options": ["Quản trị yêu cầu là quy trình quản trị sự thay đổi yêu cầu trong suốt quá trình công nghệ yêu cầu và phát triển hệ thống.", "Quản trị yêu cầu chỉ để quản trị những lỗi tiềm tàng về yêu cầu phát sinh khi đã được đưa vào sử dụng.", "Quản trị yêu cầu chỉ quản trị và duy trì mối quan hệ giữa các yêu cầu phụ thuộc nhau để có thể đánh giá được ảnh hưởng khi thay đổi yêu cầu.", "Quản trị yêu cầu không cần theo dõi những yêu cầu đơn lẻ."], "answer": 0}, {"id": 19, "stem": "Hãy chỉ ra phát biểu Sai về quản trị yêu cầu", "options": ["Quản trị yêu cầu quản trị cả quá trình cải tiến yêu cầu.", "Cần cân nhắc trong việc thay đổi yêu cầu, nếu việc thay đổi yêu cầu làm thay đổi bản đặc tả yêu cầu và làm thay đổi cả việc thiết kế và thực thi hệ thồng thì dừng lại bởi chi phí cho sự thay đổi là quá cao.", "Trong quy tắc quản trị yêu cầu thì mỗi yêu cầu phải là duy nhất. Cần phải có chính sách xác định mối quan hệ giữa mỗi yêu cầu và giữa các yêu cầu.", "Khi cân nhắc thay đổi yêu cầu cần đánh giá cả tác động và chi phí cho sự thay đổi."], "answer": 1}, {"id": 20, "stem": "Đâu Không phải là các bước trong quy trình kỹ nghệ yêu cầu:", "options": ["Nghiên cứu tính khả thi của yêu cầu", "Quản trị yêu cầu", "Đối sánh yêu cầu", "Thẩm định yêu cầu"], "answer": 2}, {"id": 21, "stem": "Phương pháp để phát hiện yêu cầu là:", "options": ["Phỏng vấn (closed interviews và open interviews)", "Tìm kiếm các nhân sự", "Tự quan sát quy trình nghiệp vụ", "Các phương pháp trên đều đúng"], "answer": 3}, {"id": 22, "stem": "Yêu cầu phi chức năng bao gồm", "options": ["Yêu cầu về sản phẩm", "Yêu cầu về tổ chức", "Yêu cầu bên ngoài như: Tính pháp lý, phạm trù đạo đức, bảo mật v..v", "Cả 3 đáp án trên"], "answer": 3}, {"id": 23, "stem": "Hãy chỉ ra phát biểu đúng", "options": ["Các bước phân tích hệ thống nằm trong quy trình kỹ nghệ yêu cầu", "Các mô hình hóa yêu cầu hệ thống là tư liệu đầu vào cho pha thiết kế kiến trúc hệ thống", "Từ mô hình hóa yêu cầu hệ thống, ta phải ước định được các thành phần của hệ thống trong mối quan hệ với nhau.", "Các đáp án trên đều đúng"], "answer": 3}, {"id": 24, "stem": "Mô hình hóa yêu cầu hệ thống theo hướng đối tượng có các loại sau:", "options": ["Các mô hình dựa trên kịch bản sử dụng", "Các mô hình hành vi", "Các mô hình luồng dữ liệu", "Đáp án a và b"], "answer": 3}, {"id": 25, "stem": "Hãy chỉ ra phát biểu sai về nguyên lý phân tích yêu cầu", "options": ["Khi mô hình hóa dữ liệu phải tìm ra được các đối tượng thực thể mang thông tin và các thuộc tính của nó.", "Quá trình mô hình hóa chức năng là quá trình phân hoạch, làm mịn ra hệ thống chức năng và các ràng buộc phi chức năng.", "Khi mô hình hóa các hành vi trước hết phải hiểu được nghiệp vụ của hệ thống để nắm bắt được các trạng thái của hệ thống và các sự kiện (events) để hệ thống thay đổi được trạng thái thông qua các action.", "Khi đặc tả yêu cầu cần làm mịn, phân hoạch và biểu diễn các mô tả đối tượng dữ liệu, các chức năng ở các mức chi tiết khác nhau mà không cần quan tâm đến việc biểu diễn các hành vi."], "answer": 3}, {"id": 26, "stem": "Kỹ thuật thẩm định yêu cầu gồm", "options": ["Xem xét lại yêu cầu, làm bản mẫu, tạo ca kiểm thử, sử dụng CASE.", "Kiểm thử testcase cho từng nhóm yêu cầu, làm bản mẫu, sử dụng CASE", "Đặt câu hỏi còn thiếu chức năng nào không? Có cài đặt được chức năng đó không? Có thể kiểm tra được tính đúng đắn không? Và chưa cần phải quan tâm đến mối tương quan giữa các chức năng.", "Cả ba đáp án trên đều sai"], "answer": 0}, {"id": 27, "stem": "Hãy đưa ra phát biểu đúng về xét duyệt đặc tả", "options": ["Xét duyệt đặc tả ở hai mức duyệt mức cao và duyệt ở mức thấp.", "Quá trình duyệt ở mức thấp là quá trình thẩm định đi sâu vào kiểm tra mức chi tiết hay ở mức test động được thực hiện ở giai đoạn cuối phát triển phần mềm.", "Quá trình kiểm định là quá trình kiểm thử tĩnh được thực hiện ngay khi ở giai đoạn đầu phát triển phần mềm.", "Các đáp án đưa ra đều đúng"], "answer": 3}]}, {"key": "4", "title": "Chương 4 – Thiết kế phần mềm", "questions": [{"id": 1, "stem": "Đâu là khái niệm thiết kế phần mềm đúng nhất", "options": ["Là việc chuyển bản đặc tả yêu cầu thành mô tả thiết kế đủ chi tiết.", "Là thiết kế cấu trúc ngoài của phần mềm.", "Là thiết kế chi tiết cấu trúc bên trong của phần mềm. Thiết kế tính năng từng module và giao diện tương ứng.", "Cả ba đáp án đều sai."], "answer": 0}, {"id": 2, "stem": "Đâu là khái niệm thiết kế phần mềm đúng nhất", "options": ["Là việc tìm giải pháp công nghệ cho phần mềm.", "Bao gồm thiết kế hệ thống và thiết kế chương trình.", "Là thiết kế chi tiết cấu trúc bên trong của phần mềm. Thiết kế tính năng từng module và giao diện tương ứng.", "Cả ba đáp án trên đều sai."], "answer": 1}, {"id": 3, "stem": "Đâu là khái niệm thiết kế phần mềm", "options": ["Là việc tìm các phương án, cách thức biểu diễn công nghệ", "Là thiết kế chi tiết cấu trúc bên trong của phần mềm. Thiết kế tính năng từng module và giao diện tương ứng.", "Là việc chuyển đổi các mô hình như mô hình chức năng, mô hình thông tin, mô hình hành vi và các yêu cầu khác thành bản thiết kế.", "Cả ba đáp án trên đều sai."], "answer": 2}, {"id": 4, "stem": "Thiết kế phần mềm bao gồm thiết kế những gì?", "options": ["Là thiết kế cấu trúc ngoài của phần mềm", "Là việc chuyển đổi các mô hình như mô hình chức năng, mô hình thông tin, mô hình hành vi và các yêu cầu khác thành bản thiết kế.", "Bao gồm thiết kế kiến trúc, thiết kế dữ liệu, thiết kế thủ tục, thiết kế giao diện.", "Cả ba đáp án trên đều sai."], "answer": 2}, {"id": 5, "stem": "Vai trò của thiết kế phần mềm là", "options": ["Tạo tài liệu cho pha cài đặt phần mềm.", "Là công cụ giao tiếp giữa những người tham gia phát triển, là cơ sở cho việc đảm bảo chất lượng hệ thống.", "Cung cấp đầy đủ thông tin cho những người bảo trì hệ thống trong việc bảo trì phần mềm sau này.", "Cả 3 đáp án trên đều đúng"], "answer": 3}, {"id": 6, "stem": "Đâu là phát biểu đúng trong thiết kế phần mềm", "options": ["Mô đun hóa là chìa khóa cho thiết kế phần mềm", "Mục tiêu của thiết kế là việc xác định ra các mô đun chức năng, cách thức cài đặt mô đun, tương tác giữa các mô đun", "Từ bản thiết kế cho phép lần ngược lại bản phân tích yêu cầu", "Các đáp án trên đều đúng"], "answer": 3}, {"id": 7, "stem": "Đâu là phát biểu đúng trong thiết kế phần mềm", "options": ["Số module càng tăng thì chi phí viết module càng giảm.", "Số module càng tăng thì chi phí cho việc viết giao diện giữa chúng càng tăng.", "Giao giữa đường cong chi phí viết module và chi phí viết giao diện giữa chúng theo số module chính là mức chi phí tối thiểu cho tổng chi phí phần mềm.", "Cả ba đáp án trên đều đúng."], "answer": 3}, {"id": 8, "stem": "Đâu là phát biểu đúng trong thiết kế phần mềm", "options": ["Số module càng tăng thì chi phí viết module càng tăng.", "Số module càng tăng thì chi phí cho việc viết giao diện giữa chúng càng giảm.", "Giao giữa đường cong chi phí viết module và chi phí viết giao diện giữa chúng theo số module chính là mức chi phí tối thiểu cho tổng chi phí phần mềm.", "Cả ba đáp án trên đều sai."], "answer": 2}, {"id": 9, "stem": "Đâu là phát biểu đúng về nguyên lý thiết kế phần mềm?", "options": ["Cần tái sử dụng tối đa các bản thiết kế đã có từ phiên bản trước đó", "Thiết kế cần thẩm định để tránh các lỗi mang tính hệ thống", "Thiết kế cần có cấu trúc theo tính mô đun để dễ hiểu, dễ thay đổi", "Các đáp án trên đều đúng"], "answer": 3}, {"id": 10, "stem": "Đâu Không phải là nội dung của việc thiết kế phần mềm?", "options": ["Thiết kế cấu trúc dữ liệu", "Thiết kế kiến trúc hệ thống", "Thiết kế trải nghiệm người dùng UX/UI", "Đặc tả chức năng tương ứng với vai trò của các dạng người dùng"], "answer": 3}, {"id": 11, "stem": "Đâu là phát biểu đúng về thiết kế cấu trúc dữ liệu?", "options": ["Mục tiêu của việc thiết kế dữ liệu là nhằm chỉ ra cách thức tổ chức, lưu trữ dữ liệu của phần mềm.", "Thiết kế dữ liệu cần đạt hiệu quả về mặt truy xuất và lưu trữ.", "Thiết kế dữ liệu với tính đúng đắn phù hợp với các đối tượng trong bài toán thực tế.", "Cả 3 đáp án trên."], "answer": 3}, {"id": 12, "stem": "Đâu là phương pháp mô tả các bước hoạt động của thủ tục (thuật toán) trong quá trình thiết kế?", "options": ["Mã giả (pseudo code)", "Biểu đồ hoạt động (activity diagram)", "Cả a và b", "Các đáp án trên đều sai"], "answer": 2}, {"id": 13, "stem": "Đâu là phương pháp mô tả các bước hoạt động của thủ tục (thuật toán) trong quá trình thiết kế?", "options": ["Mã giả (pseudo code)", "Sơ đồ trình tự (Sequence Diagram)", "Sơ đồ trạng thái (State Machine Diagram)", "Sơ đồ thành phần (Component Diagram)"], "answer": 0}, {"id": 14, "stem": "Đâu là phương pháp mô tả các bước hoạt động của thủ tục (thuật toán) trong quá trình thiết kế?", "options": ["Sơ đồ trình tự (Sequence Diagram)", "Biểu đồ hoạt động (Activity Diagram)", "Sơ đồ lớp (Class Diagram)", "Các đáp án trên đều sai"], "answer": 1}, {"id": 15, "stem": "Đâu là phát biểu đúng về tính che giấu thông tin", "options": ["Tính che giấu thông tin giảm hiệu ứng phụ khi sửa đổi module", "Tính che giấu thông tin giảm tác động của thiết kế tổng thể lên thiết kế cục bộ", "Che giấu thông tin là nhấn mạnh trao đổi thông tin qua giao diện", "Cả ba đáp án trên đều đúng"], "answer": 3}, {"id": 16, "stem": "Đâu là phát biểu đúng về tính che giấu thông tin", "options": ["Tính che giấu thông tin loại bỏ việc sử dụng dữ liệu dùng chung", "Tính che giấu thông tin nhằm tạo ra phần mềm tốt hơn", "Tính che giấu thông tin giảm hiệu ứng phụ khi sửa đổi module.", "Cả ba đáp án trên đều đúng"], "answer": 3}, {"id": 17, "stem": "Thiết kế xử lý là gì?", "options": ["Với thế giới thực: Là nghiệp vụ của nhà chuyên môn", "Với mức thiết kế: Là những thể hiện nghiệp vụ lên máy tính thành những hàm, thủ tục.", "Với mức sử dụng: là những chức năng hay nút điều khiển mà người sử dụng có thể chọn trên giao diện phần mềm", "Tất cả đáp án trên đều đúng"], "answer": 3}, {"id": 18, "stem": "Đâu là mô hình thiết kế xử lý theo thiết kế kiến trúc mẫu (architectural pattern)", "options": ["Mô hình MVC", "Mô hình MVP", "Cả hai mô hình MVC và MVP", "Mô hình trung gian midleware-man."], "answer": 2}, {"id": 19, "stem": "Đâu là nguyên tắc cần tuân thủ khi thiết kế UI", "options": ["Quen thuộc với người dùng.", "Ngạc nhiên tối thiểu", "Hướng dẫn người dùng", "Cả ba đáp án trên"], "answer": 3}, {"id": 20, "stem": "Những đặc điểm của nhân tố con người ảnh hưởng đến thiết kế giao diện (UI)", "options": ["Trí nhớ con người là ngắn hạn, có hạn.", "Nhầm lẫn là chuyện bình thường", "Mỗi người hợp với các kiểu tương tác trên giao diện khác nhau", "Cả ba đáp án trên"], "answer": 3}, {"id": 21, "stem": "Những đặc điểm của nhân tố con người ảnh hưởng đến thiết kế giao diện (UI)", "options": ["Trí nhớ con người là ngắn hạn, có hạn.", "Mỗi người có năng lực cao thấp khác nhau vì vậy ta có đa dạng người dùng", "Nhầm lẫn là chuyện bình thường", "Cả 3 đáp án trên"], "answer": 3}, {"id": 22, "stem": "Đâu là nguyên tắc cần tuân thủ khi thiết kế UI", "options": ["Tính nhất quán", "Tính khôi phục lại được", "Tính đa dạng người dùng", "Cả ba đáp án trên"], "answer": 3}, {"id": 23, "stem": "Đâu không phải là các kiểu tương tác trong thiết kế giao diện người dùng", "options": ["Chọn bằng menu", "Điền form", "Copy&Paste", "Giọng nói"], "answer": 2}, {"id": 24, "stem": "Đâu là các hoạt động chính trong quy trình thiết kế UI?", "options": ["User analysis: Tìm hiểu người dùng sẽ làm gì với hệ thống.", "System prototyping: phát triển một loạt các bản mẫu để thử nghiệm.", "Interface evaluation: trải nghiệm các bản mẫu thiết kế cùng với người dùng.", "Các đáp án trên đều đúng."], "answer": 3}, {"id": 25, "stem": "Các kỹ thuật phân tích người dùng là", "options": ["Phỏng vấn và câu hỏi điều tra", "Quan sát quy trình nghiệp vụ", "Cả a và b", "Không đáp án nào đúng"], "answer": 2}, {"id": 26, "stem": "Các kỹ thuật phân tích người dùng là", "options": ["Phân tích tác vụ: Mô hình hóa các bước trong việc hoàn thành một tác vụ.", "Quan sát quy trình nghiệp vụ", "Cả a và b", "Không đáp án nào đúng"], "answer": 2}, {"id": 27, "stem": "Phát biểu đúng về tái cấu trúc thiết kế?", "options": ["Thay đổi hành vi bên trong của phần mềm, để phần mềm dễ hiểu, dễ sửa đổi và dễ mở rộng hơn.", "Khi tái cấu trúc thiết kế, không làm thay đổi hành vi nhìn thấy từ bên ngoài. Có nghĩa là phần mềm vẫn có cùng chức năng như trước.", "Tái cấu trúc thiết kế giúp mã code trở nên “sạch” và hiệu quả hơn. Cần phân biệt tái cấu trúc thiết kế không phải là phép tối ưu hiệu năng.", "Các phát biểu đưa ra đều đúng"], "answer": 3}, {"id": 28, "stem": "Đâu là thời điểm đúng khi cần tái cấu trúc thiết kế?", "options": ["Khi cần bổ sung thêm tính năng cho phần mềm đã có", "Khi cần sửa lỗi phần mềm", "Khi chúng ta review mã code", "Tất cả các đáp án"], "answer": 3}, {"id": 29, "stem": "Đâu là phát biểu sai về tái cấu trúc thiết kế?", "options": ["Giúp cải thiện thiết kế của phần mềm, từ đó mở rộng hệ thống dễ dàng hơn.", "Mã code dễ đọc, dễ hiểu từ đó dễ tầm lỗi hơn.", "Việc lập trình khó khăn hơn, lâu hơn do code phải sạch và phải viết một cách hiệu quả.", "Giúp hệ thống khó bị tổn thương hơn khi được khắc phục các lỗ hổng."], "answer": 2}, {"id": 30, "stem": "Đâu là phát biểu đúng về mẫu thiết kế (Design Pattern)?", "options": ["Một mẫu thiết kế là một mô tả về một vấn đề và bản chất giải pháp đưa ra của nó.", "Mẫu thiết kế được dựa theo nguyên tắc lập trình hướng đến interface và tính trừu tượng.", "Trong mẫu thiết kế, ưu tiên object composite hơn là thừa kế.", "Các đáp án đưa ra đều đúng."], "answer": 3}, {"id": 31, "stem": "Yêu cầu nào đối với thiết kế dữ liệu là đúng?", "options": ["Thiết kế dữ liệu với tính đúng đắn.", "Thiết kế dữ liệu với tính tiến hóa", "Thiết kế dữ liệu với tính hiệu quả về mặt truy xuất và lưu trữ", "Cần đảm bảo cả ba yêu cầu trên."], "answer": 3}, {"id": 32, "stem": "Các phương pháp thiết kế có thể là?", "options": ["Phương pháp hướng cấu trúc", "Phương pháp hướng đối tượng", "Phương pháp hướng khía cạnh (AOSD)", "Các đáp án trên đều đúng"], "answer": 3}]}, {"key": "6", "title": "Chương 6 – Đảm bảo chất lượng, kiểm thử và bảo trì", "questions": [{"id": 1, "stem": "Tìm phát biểu sai trong kiểm thử:", "options": ["Người phát triển phần mềm nên chính là người kiểm thử phần mềm, bởi họ là người hiểu rõ nhất cái gì mình vừa xây dựng", "Chất lượng phần mềm do khâu phân tích, thiết kế quyết định là chủ yếu chứ không phải khâu kiểm thử", "Tính dễ kiểm thử phụ thuộc vào cấu trúc chương trình", "Dữ liệu thử cho kết quả bình thường thì không có ý nghĩa nhiều, cần có những dữ liệu kiểm thử mà phát hiện ra lỗi"], "answer": 0}, {"id": 2, "stem": "Những lưu ý nào dưới đây khi kiểm thử phần mềm là đúng?", "options": ["Chất lượng phần mềm do khâu kiểm thử quyết định, vì nó cho phép sản phẩm làm ra có được chấp nhận hay phải làm lại.", "Tính dễ kiểm thử phụ thuộc vào chương trình", "Người phát triển phần mềm nên chính là người kiểm thử phần mềm, bởi họ là người hiểu rõ nhất cái gì mình vừa xây dựng", "Dữ liệu thử nên cho ra kết quả trong giới hạn bình thường để tránh lỗi không phải do thuật toán."], "answer": 1}, {"id": 3, "stem": "Tìm phát biểu sai trong kiểm thử:", "options": ["Khi phát sinh thêm trường hợp thử thì nên thử lại những trường hợp thử trước đó để tránh ảnh hưởng lan truyền sóng", "Khi thiết kế trường hợp thử, không chỉ dữ liệu kiểm thử nhập vào, mà phải thiết kế trước cả dữ liệu kết quả sẽ có", "Chất lượng phần mềm do khâu kiểm thử quyết định, vì nó cho phép sản phẩm làm ra có được chấp nhận hay phải làm lại.", "Tính dễ kiểm thử phụ thuộc vào cấu trúc chương trình"], "answer": 2}, {"id": 4, "stem": "Tìm phát biểu sai trong kiểm thử:", "options": ["Khi phát sinh thêm trường hợp thử thì nên thử lại những trường hợp thử trước đó để tránh ảnh hưởng lan truyền sóng", "Dữ liệu thử nên cho ra kết quả trong giới hạn bình thường để tránh lỗi không phải do thuật toán.", "Khi thiết kế trường hợp thử, không chỉ dữ liệu kiểm thử nhập vào, mà phải thiết kế trước cả dữ liệu kết quả sẽ có", "Tính dễ kiểm thử phụ thuộc vào cấu trúc chương trình"], "answer": 1}, {"id": 5, "stem": "Loại lỗi nào chưa thể lộ ra trong Kiểm thử hộp đen (Black-box testing) nhưng lộ ra trong Kiểm thử hộp trắng (White-box testing)?", "options": ["Lỗi hành vi (Behavioral errors)", "Lỗi thực hiện (Performance errors)", "Lỗi đầu vào (Input errors)", "Lỗi logic (Logic errors)"], "answer": 3}, {"id": 6, "stem": "Một trong các kỹ thuật kiểm thử là?", "options": ["Kiểm thử hộp trắng", "Kiểm thử gay cấn", "Kiểm thử an toàn", "Kiểm thử phục hồi"], "answer": 0}, {"id": 7, "stem": "Thứ tự nào đúng cho các giai đoạn kiểm thử trong vòng đời dự án?", "options": ["Thử đơn vị; Thử modul; Thử hệ con; Thử hệ thống; Thử alpha và beta", "Thử modul; Thử đơn vị; Thử hệ con; Thử alpha và beta; Thử hệ thống", "Thử đơn vị; Thử alpha và beta; Thử hệ con; Thử modul; Thử hệ thống", "Thử hệ con; Thử modul; Thử đơn vị; Thử hệ thống; Thử alpha và beta"], "answer": 0}, {"id": 8, "stem": "Chỉ ra phát biểu đúng về thời điểm tiến hành kiểm thử", "options": ["Tại pha phân tích, kiểm thử là quá trình xét duyệt đặc tả yêu cầu", "Tại pha thiết kế, kiểm thử là quá trình xét duyệt bản thiết kế", "Debug trong giai đoạn mã hóa không phải là kiểm thử nhưng nó xảy ra như một kết quả của việc kiểm thử.", "Các đáp án trên đều đúng"], "answer": 3}, {"id": 9, "stem": "Chỉ ra phát biểu Sai về thời điểm tiến hành kiểm thử", "options": ["Tại pha phân tích, kiểm thử là quá trình xét duyệt đặc tả yêu cầu", "Chúng ta chỉ có thể bắt đầu việc kiểm thử ngay sau khi đã mã hóa xây dựng xong chương trình.", "Debug trong giai đoạn mã hóa không phải là kiểm thử nhưng nó xảy ra như một kết quả của việc kiểm thử.", "Trong quá trình bảo trì chúng ta có thể lặp lại việc kiểm thử theo từng giai đoạn."], "answer": 1}, {"id": 10, "stem": "Chỉ ra phát biểu đúng về thời điểm tiến hành kiểm thử", "options": ["Tại mọi giai đoạn kiểm thử đều cần phải cho khách hàng tham gia cùng bởi họ là người quyết định có chấp nhận sản phẩm hay không.", "Chúng ta chỉ có thể bắt đầu việc kiểm thử ngay sau khi đã mã hóa xây dựng xong chương trình.", "Khi sản phẩm đã được đưa vào vận hành thì chúng ta không thể kiểm thử thêm một lần nào nữa", "Debug trong giai đoạn mã hóa không phải là kiểm thử nhưng nó xảy ra như một kết quả của việc kiểm thử."], "answer": 3}, {"id": 11, "stem": "Đâu là phát biểu Sai về nguyên tắc của kiểm thử", "options": ["Trong kiểm thử, cần chọn input làm cho hệ thống tạo ra tất cả các thông báo lỗi", "Ép các output không hợp lệ phải xuất hiện", "Cần bắt đầu giai đoạn kiểm thử càng sớm càng tốt.", "Nếu phần mềm tốt thì quá trình kiểm thử sẽ không tìm ra lỗi"], "answer": 3}, {"id": 12, "stem": "Phương pháp kiểm thử nào sau đây là loại kiểm thử người dùng:", "options": ["Acceptance test", "Alpha testing", "Beta testing", "Tất cả đáp án trên"], "answer": 3}, {"id": 13, "stem": "Loại kiểm thử nào sau đây là kiểm thử theo phương pháp hướng đối tượng?", "options": ["Kiểm thử đơn vị", "Kiểm thử thành phần (component testing)", "Kiểm thử tích hợp", "Tất cả đáp án trên"], "answer": 3}, {"id": 14, "stem": "Kiểm thử hệ thống là:", "options": ["Là loại kiểm thử các bản thiết kế và toàn bộ các thành phần của hệ thống sau khi đã tích hợp", "Trong kiểm thử hệ thống không có sự tham gia của khách hàng", "Kiểm thử các hệ thống phức tạp bao gồm hai giai đoạn là kiểm thử tích hợp và kiểm thử phát hành", "Đáp án a và c đúng."], "answer": 3}, {"id": 15, "stem": "Kỹ thuật test tĩnh là", "options": ["Trong quá trình test sẽ dựa vào các tài liệu mà không cần thực thi phần mềm", "Chi phí phải trả khi tìm thấy lỗi trong test tĩnh rẻ hơn nhiều so với trong test động", "Các tài liệu được kiểm thử trong test tĩnh bao gồm: Tài liệu đặc tả yêu cầu, tài liệu đặc tả thiết kế, Test case, mô hình ER v..v", "Tất cả đáp án trên đều đúng"], "answer": 3}, {"id": 16, "stem": "Loại phần mềm nào không cần bảo trì sau khi bàn giao?", "options": ["Phần mềm trí tuệ nhân tạo AI", "Phần mềm thời gian thực", "Phần mềm nhúng", "Các hệ điều hành"], "answer": 2}, {"id": 17, "stem": "Giai đoạn bảo trì trong mọi khuôn cảnh kỹ nghệ phần mềm bao gồm những hoạt động nào?", "options": ["Phân tích hệ thống; Lập kế hoạch phần mềm; Phân tích yêu cầu phần mềm", "Thiết kế phần mềm; Mã hóa; Kiểm thử phần mềm", "Sửa đổi; Thích nghi hóa; Nâng cấp", "Mã hóa; Kiểm thử; Bảo trì"], "answer": 2}, {"id": 18, "stem": "Các kỹ thuật kiểm thử phần mềm hầu hết đều hiệu quả nếu được áp dụng ngay sau khi?", "options": ["Đặc tả yêu cầu phần mềm", "Thiết kế phần mềm", "Mã hóa phần mềm", "Tích hợp phần mềm"], "answer": 2}, {"id": 19, "stem": "Một trong các kỹ thuật kiểm thử là?", "options": ["Kiểm thử hộp đen", "Kiểm thử gay cấn", "Kiểm thử an toàn", "Kiểm thử phục hồi"], "answer": 0}, {"id": 20, "stem": "Các nhân tố để đánh giá chất lượng phần mềm tập trung vào các khía cạnh?", "options": ["Các đặc trưng vận hành", "Khả năng trải qua thay đổi", "Tính thích nghi với môi trường mới", "Các đáp án trên đều đúng"], "answer": 3}]}]</script>
+
+  <script>
+    const CHAPTERS = JSON.parse(document.getElementById("data").textContent);
+    const $ = (id) => document.getElementById(id);
+
+    const EXAM = {
+      n: 24,
+      totalPoints: 6,
+      durationSec: 25 * 60
+    };
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+
+    function pickN(arr, n){
+      const a = shuffle(arr);
+      return a.slice(0, n);
+    }
+
+    function formatTime(sec){
+      const s = Math.max(0, sec|0);
+      const mm = String(Math.floor(s/60)).padStart(2,"0");
+      const ss = String(s%60).padStart(2,"0");
+      return `${mm}:${ss}`;
+    }
+
+    let mode = "practice"; // practice | exam
+    let chKey = String(localStorage.getItem("cnpm_quiz_all_selected") || "1");
+
+    function lsKeyPractice(key){ return "cnpm_quiz_all_v1_ch" + key; }
+    function lsKeyExam(){ return "cnpm_exam_24c_6d_25p_v1"; }
+    function storageKey(){ return (mode === "exam") ? lsKeyExam() : lsKeyPractice(chKey); }
+    function chapterByKey(key){ return CHAPTERS.find(c => String(c.key) === String(key)); }
+
+    let order = [];
+    let idx = 0;
+    let picks = [];
+    let submitted = false;
+    let runQs = []; // [{id, stem, pairs:[{t,iOrig}], ans, src}]
+    let timerId = null;
+    let remainingSec = null;
+
+    function clearTimer(){
+      if(timerId){ clearInterval(timerId); timerId = null; }
+    }
+
+    function startTimer(startSec){
+      clearTimer();
+      remainingSec = (typeof startSec === "number") ? startSec : EXAM.durationSec;
+      tickTimer();
+      timerId = setInterval(() => {
+        if(submitted){ clearTimer(); return; }
+        remainingSec = Math.max(0, (remainingSec|0) - 1);
+        tickTimer();
+        if(remainingSec <= 0){
+          submit(true); // auto submit
+        }
+      }, 1000);
+    }
+
+    function tickTimer(){
+      $("statTime").textContent = (mode === "exam" && remainingSec !== null) ? formatTime(remainingSec) : "—";
+      if(mode === "exam" && order.length && !submitted) saveRun();
+    }
+
+    function answeredCount(){
+      return picks.filter(x => x !== null && x !== undefined).length;
+    }
+
+    function computeCorrect(){
+      let c = 0;
+      for(let i=0;i<runQs.length;i++){
+        if(picks[i] !== null && picks[i] === runQs[i].ans) c++;
+      }
+      return c;
+    }
+
+    function computePoints(correct){
+      if(mode !== "exam") return null;
+      const per = EXAM.totalPoints / EXAM.n; // 0.25
+      return Math.round((correct * per) * 100) / 100;
+    }
+
+    function updateStats(){
+      const total = order.length;
+      $("statProgress").textContent = total ? `${idx+1}/${total}` : "0/0";
+      $("statAnswered").textContent = String(answeredCount());
+      $("statStatus").textContent = total ? (submitted ? "Đã nộp" : "Đang làm") : "Chưa bắt đầu";
+
+      if(mode === "practice"){
+        const ch = chapterByKey(chKey);
+        $("statBank").textContent = ch ? ch.title : "—";
+        $("statTime").textContent = "—";
+      }else{
+        $("statBank").textContent = "Đề thi (tổng hợp)";
+        if(remainingSec === null) $("statTime").textContent = "25:00";
+      }
+    }
+
+    function buildChapterSelect(){
+      const sel = $("selChapter");
+      sel.innerHTML = "";
+      CHAPTERS.forEach(c => {
+        const o = document.createElement("option");
+        o.value = c.key;
+        o.textContent = `${c.title} (${c.questions.length} câu)`;
+        sel.appendChild(o);
+      });
+      sel.value = chKey;
+    }
+
+    function buildJump(){
+      const sel = $("jump");
+      sel.innerHTML = "";
+      for(let i=0;i<order.length;i++){
+        const o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = `Câu ${i+1}`;
+        sel.appendChild(o);
+      }
+      sel.value = String(idx);
+    }
+
+    function clearUIToNotStarted(){
+      clearTimer();
+      order = []; idx = 0; picks = []; submitted = false; runQs = [];
+      remainingSec = null;
+      $("quizCard").style.display = "none";
+      $("review").style.display = "none";
+      $("qOpts").innerHTML = "";
+      $("statScore").textContent = "—";
+      updateStats();
+    }
+
+    function saveRun(){
+      const payload = {
+        mode, chKey,
+        order, idx, picks, submitted, runQs,
+        remainingSec,
+        cfg: {
+          shuffleAns: $("chkShuffleAns").checked,
+          instant: $("chkInstant").checked
+        }
+      };
+      localStorage.setItem(storageKey(), JSON.stringify(payload));
+      if(mode === "practice") localStorage.setItem("cnpm_quiz_all_selected", String(chKey));
+    }
+
+    function loadRun(){
+      const raw = localStorage.getItem(storageKey());
+      if(!raw) return false;
+      try{
+        const data = JSON.parse(raw);
+        if(!data || !Array.isArray(data.order) || !Array.isArray(data.runQs)) return false;
+        if(data.mode && data.mode !== mode) return false;
+
+        order = data.order;
+        idx = Math.max(0, Math.min(Number(data.idx||0), Math.max(0, order.length-1)));
+        picks = Array.isArray(data.picks) ? data.picks : Array(order.length).fill(null);
+        while(picks.length < order.length) picks.push(null);
+        picks = picks.slice(0, order.length);
+
+        submitted = !!data.submitted;
+        runQs = data.runQs;
+
+        if(data.cfg){
+          $("chkShuffleAns").checked = (data.cfg.shuffleAns !== false);
+          $("chkInstant").checked = !!data.cfg.instant;
+        }
+
+        buildJump();
+        $("quizCard").style.display = order.length ? "block" : "none";
+        $("review").style.display = "none";
+        $("statScore").textContent = "—";
+
+        if(mode === "exam"){
+          remainingSec = (typeof data.remainingSec === "number") ? data.remainingSec : EXAM.durationSec;
+          if(!submitted && order.length) startTimer(remainingSec);
+          else{
+            clearTimer();
+            $("statTime").textContent = formatTime(remainingSec ?? 0);
+          }
+        }else{
+          remainingSec = null;
+          clearTimer();
+        }
+
+        render();
+        updateStats();
+        return true;
+      }catch(e){
+        return false;
+      }
+    }
+
+    function paintInstant(q, chosen){
+      const labels = [...document.querySelectorAll("#qOpts .opt")];
+      labels.forEach(l => l.classList.remove("good","bad"));
+      labels.forEach(l => {
+        const val = parseInt(l.dataset.val, 10);
+        if(val === q.ans) l.classList.add("good");
+        if(val === chosen && chosen !== q.ans) l.classList.add("bad");
+      });
+    }
+
+    function paintSubmitted(q){
+      const labels = [...document.querySelectorAll("#qOpts .opt")];
+      labels.forEach(l => l.classList.remove("good","bad"));
+      labels.forEach(l => {
+        const val = parseInt(l.dataset.val, 10);
+        if(val === q.ans) l.classList.add("good");
+        if(picks[idx] !== null && val === picks[idx] && picks[idx] !== q.ans) l.classList.add("bad");
+        l.querySelector("input").disabled = true;
+      });
+    }
+
+    function render(){
+      if(!order.length){ clearUIToNotStarted(); return; }
+      const q = runQs[idx];
+      $("quizCard").style.display = "block";
+      $("qTitle").textContent = `Câu ${idx+1}`;
+      const src = q.src ? ` • ${q.src.bank}` : "";
+      $("qMeta").textContent = `(${idx+1}/${order.length})${src}`;
+      $("qStem").textContent = q.stem;
+
+      const chosen = picks[idx];
+      const instant = $("chkInstant").checked;
+
+      const box = $("qOpts");
+      box.innerHTML = "";
+
+      q.pairs.forEach((p, i) => {
+        const lab = document.createElement("label");
+        lab.className = "opt";
+        lab.dataset.val = i;
+
+        const inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = "opt";
+        inp.value = String(i);
+        inp.checked = (chosen === i);
+        inp.disabled = submitted;
+
+        inp.addEventListener("change", () => {
+          if(submitted) return;
+          picks[idx] = i;
+          updateStats();
+          if(instant) paintInstant(q, i);
+          saveRun();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = `${["A","B","C","D"][i]}. ${p.t}`;
+
+        lab.appendChild(inp);
+        lab.appendChild(span);
+        box.appendChild(lab);
+      });
+
+      if(submitted) paintSubmitted(q);
+      else if(instant && (chosen !== null && chosen !== undefined)) paintInstant(q, chosen);
+
+      $("btnPrev").disabled = (idx === 0);
+      $("btnNext").disabled = (idx === order.length - 1);
+      $("jump").value = String(idx);
+      updateStats();
+    }
+
+    function startPractice(shuffleQuestions){
+      clearTimer();
+      remainingSec = null;
+
+      submitted = false;
+      const ch = chapterByKey(chKey);
+      const ids = ch.questions.map(q => q.id);
+      const qOrder = shuffleQuestions ? shuffle(ids) : ids.slice();
+
+      idx = 0;
+      picks = Array(qOrder.length).fill(null);
+
+      const doShuffleAns = $("chkShuffleAns").checked;
+      runQs = qOrder.map((qid) => {
+        const base = ch.questions.find(x => x.id === qid);
+        let pairs = base.options.map((t, i) => ({t, i}));
+        if(doShuffleAns) pairs = shuffle(pairs);
+        const ans = pairs.findIndex(p => p.i === base.answer);
+        return {
+          id: qid,
+          stem: base.stem,
+          pairs: pairs.map(p => ({t:p.t, i:p.i})),
+          ans,
+          src: { bank: `Ch${ch.key}` }
+        };
+      });
+
+      order = Array.from({length: runQs.length}, (_,i)=>i+1);
+
+      $("statScore").textContent = "—";
+      $("review").style.display = "none";
+
+      buildJump();
+      render();
+      updateStats();
+      saveRun();
+    }
+
+    function startExam(shuffleQuestions){
+      submitted = false;
+
+      const pool = [];
+      CHAPTERS.forEach(ch => {
+        ch.questions.forEach(q => {
+          pool.push({
+            chKey: String(ch.key),
+            chTitle: ch.title,
+            qid: q.id,
+            stem: q.stem,
+            options: q.options,
+            answer: q.answer
+          });
+        });
+      });
+
+      let chosen = [];
+      if(pool.length >= EXAM.n){
+        chosen = pickN(pool, EXAM.n);
+      }else{
+        chosen = pool.slice();
+        while(chosen.length < EXAM.n) chosen.push(pool[Math.floor(Math.random()*pool.length)]);
+      }
+
+      if(shuffleQuestions) chosen = shuffle(chosen);
+
+      idx = 0;
+      picks = Array(EXAM.n).fill(null);
+
+      const doShuffleAns = $("chkShuffleAns").checked;
+      runQs = chosen.map((base, i) => {
+        let pairs = base.options.map((t, k) => ({t, i:k}));
+        if(doShuffleAns) pairs = shuffle(pairs);
+        const ans = pairs.findIndex(p => p.i === base.answer);
+        return {
+          id: i+1,
+          stem: base.stem,
+          pairs: pairs.map(p => ({t:p.t, i:p.i})),
+          ans,
+          src: { bank: `Ch${base.chKey}-Q${base.qid}` }
+        };
+      });
+
+      order = Array.from({length: runQs.length}, (_,i)=>i+1);
+
+      $("statScore").textContent = "—";
+      $("review").style.display = "none";
+
+      remainingSec = EXAM.durationSec;
+      buildJump();
+      render();
+      updateStats();
+      saveRun();
+
+      startTimer(remainingSec);
+    }
+
+    function start(shuffleQuestions){
+      if(mode === "exam") startExam(shuffleQuestions);
+      else startPractice(shuffleQuestions);
+    }
+
+    function submit(isAuto=false){
+      if(!order.length) return;
+      submitted = true;
+      clearTimer();
+
+      const correct = computeCorrect();
+      if(mode === "exam"){
+        const pts = computePoints(correct);
+        $("statScore").textContent = `${pts}/${EXAM.totalPoints} (đúng ${correct}/${EXAM.n})`;
+        $("statTime").textContent = formatTime(remainingSec ?? 0);
+      }else{
+        $("statScore").textContent = `${correct}/${order.length}`;
+      }
+
+      render();
+
+      const r = $("review");
+      r.style.display = "block";
+
+      const header = (mode === "exam")
+        ? `<div style="font-weight:900;margin-bottom:6px">Kết quả đề thi</div>
+           <div class="sub" style="margin-bottom:10px">
+             Điểm: <b>${computePoints(correct)}/${EXAM.totalPoints}</b> • Đúng <b>${correct}/${EXAM.n}</b> • Thời gian còn lại: <b>${formatTime(remainingSec ?? 0)}</b>${isAuto ? " • (Hết giờ – tự nộp bài)" : ""}
+           </div>`
+        : `<div style="font-weight:900;margin-bottom:6px">Kết quả</div>
+           <div class="sub" style="margin-bottom:10px">Bạn đúng <b>${correct}/${order.length}</b>. Mở từng câu để xem đáp án.</div>`;
+
+      r.innerHTML = header;
+
+      runQs.forEach((q, i) => {
+        const pick = picks[i];
+        const ok = (pick !== null && pick === q.ans);
+
+        const det = document.createElement("details");
+        const sum = document.createElement("summary");
+        sum.textContent = `Câu ${i+1}`;
+        const tag = document.createElement("span");
+        tag.className = "tag " + (ok ? "good" : "bad");
+        tag.textContent = ok ? "Đúng" : "Sai";
+        sum.appendChild(tag);
+
+        if(q.src && q.src.bank){
+          const src = document.createElement("span");
+          src.className = "tag";
+          src.textContent = q.src.bank;
+          sum.appendChild(src);
+        }
+
+        det.appendChild(sum);
+
+        const pickText = (pick === null || pick === undefined) ? "(chưa chọn)"
+          : `${["A","B","C","D"][pick]}. ${q.pairs[pick].t}`;
+        const ansText  = `${["A","B","C","D"][q.ans]}. ${q.pairs[q.ans].t}`;
+
+        const div = document.createElement("div");
+        div.style.marginTop = "10px";
+        div.innerHTML = `<div style="font-weight:900;margin-bottom:8px;white-space:pre-wrap">${escapeHtml(q.stem)}</div>
+          <div class="sub">Bạn chọn: <b>${escapeHtml(pickText)}</b></div>
+          <div class="sub">Đáp án đúng: <b>${escapeHtml(ansText)}</b></div>`;
+        det.appendChild(div);
+        r.appendChild(det);
+      });
+
+      saveRun();
+      updateStats();
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function setMode(newMode){
+      mode = newMode;
+
+      const isExam = (mode === "exam");
+      $("examInfo").style.display = isExam ? "block" : "none";
+      $("lblChapter").style.opacity = isExam ? "0.55" : "1";
+      $("selChapter").disabled = isExam;
+
+      $("btnStart").textContent = isExam ? "Tạo đề / Làm lại" : "Bắt đầu / Làm lại";
+      $("btnShuffleQ").textContent = isExam ? "Tạo đề mới" : "Trộn câu";
+      $("btnLoad").textContent = isExam ? "Khôi phục đề" : "Khôi phục";
+
+      clearUIToNotStarted();
+      updateStats();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      buildChapterSelect();
+
+      $("selMode").value = "practice";
+      setMode("practice");
+
+      $("selMode").addEventListener("change", (e) => setMode(String(e.target.value)));
+
+      $("selChapter").addEventListener("change", (e) => {
+        chKey = String(e.target.value);
+        localStorage.setItem("cnpm_quiz_all_selected", chKey);
+        if(mode === "practice"){
+          const ok = loadRun();
+          if(!ok) clearUIToNotStarted();
+        }
+        updateStats();
+      });
+
+      $("btnStart").addEventListener("click", () => start(false));
+      $("btnShuffleQ").addEventListener("click", () => start(true));
+      $("btnLoad").addEventListener("click", () => {
+        const ok = loadRun();
+        if(!ok) alert("Không có dữ liệu để khôi phục cho chế độ hiện tại.");
+      });
+      $("btnSubmit").addEventListener("click", () => submit(false));
+
+      $("btnPrev").addEventListener("click", () => { if(idx>0){ idx--; render(); saveRun(); } });
+      $("btnNext").addEventListener("click", () => { if(idx<order.length-1){ idx++; render(); saveRun(); } });
+
+      $("jump").addEventListener("change", (e) => {
+        idx = Math.max(0, Math.min(Number(e.target.value||0), order.length-1));
+        render();
+        saveRun();
+      });
+
+      $("chkInstant").addEventListener("change", () => render());
+
+      // Restore last practice run on first load (if exists)
+      $("selChapter").value = chKey;
+      if(mode === "practice"){
+        const ok = loadRun();
+        if(!ok) clearUIToNotStarted();
+      }
+      updateStats();
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        if($("quizCard").style.display === "none") return;
+        if(e.key === "ArrowLeft"){ if(idx>0){ idx--; render(); saveRun(); } }
+        if(e.key === "ArrowRight"){ if(idx<order.length-1){ idx++; render(); saveRun(); } }
+      });
+    });
+  </script>
+</body>
+</html>
